@@ -79,3 +79,9 @@ test("privacy page explains the monthly research report", () => {
     assert.ok(privacy.includes(part), part);
   }
 });
+
+test("privacy page explains the equipment training list", () => {
+  for (const part of ["Equipment and training.", "they see yours", "You do not see their end dates or limits", "The principal investigator sees the whole list", "Airtable (the equipment training list)", "equipment training records are kept"]) {
+    assert.ok(privacy.includes(part), part);
+  }
+});
