@@ -73,3 +73,9 @@ test("1.6 privacy page covers the new screens and leaves nothing open", () => {
   }
   assert.doesNotMatch(privacy, /\[(?:release day|[^\]]*to confirm)\]/u);
 });
+
+test("privacy page explains the monthly research report", () => {
+  for (const part of ["Monthly research reports.", "your draft, deleted when you send", "sends only the DOI to Crossref or DataCite", "The principal investigator reads the whole report", "they do not see the rest of your report", "check-ins and monthly reports that you send", "check-ins, monthly reports, answers", "After a monthly report it says when you sent it"]) {
+    assert.ok(privacy.includes(part), part);
+  }
+});
