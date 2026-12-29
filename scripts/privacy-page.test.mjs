@@ -25,14 +25,14 @@ test("1.5 privacy page matches what the app and server record now", () => {
   assert.match(privacy, /refused/iu);
   assert.match(privacy, /email/iu);
   assert.match(privacy, /someone else's experiment/u);
-  assert.match(privacy, /Effective 28 October 2026/u);
+  assert.match(privacy, /Effective \d{1,2} [A-Z][a-z]+ 20\d{2}</u, "set the release day before publishing");
 });
 
 test("privacy page explains the saved sign-in on personal computers", () => {
   assert.match(privacy, /On a shared lab computer, your sign-in tokens are kept only in the app's memory/u);
   assert.match(privacy, /you stay signed in until you press Sign out/u);
   assert.match(privacy, /Keychain on macOS, Credential Manager on Windows/u);
-  assert.match(privacy, /never in an ordinary file/u);
+  assert.match(privacy, /The token is never in an ordinary file/u);
   assert.doesNotMatch(privacy, /<span>Your sign-in tokens are kept only in the app's memory/u, "personal computers keep a saved sign-in since 1.5.3");
 });
 
@@ -49,7 +49,8 @@ test("privacy page covers registers, integrations, audit, retention and controll
   assert.match(privacy, /Confluence/u);
   assert.match(privacy, /screen navigation/u);
   assert.match(privacy, /audit/iu);
-  assert.match(privacy, /kept for 5 years/u);
+  assert.match(privacy, /kept, and then deleted, in line with the <a[^>]+>research data management rules of the Koç University Library<\/a>/u);
+  assert.doesNotMatch(privacy, /5 years/u);
   assert.match(privacy, /does not delete stored records or files/u);
   assert.match(privacy, /Koç University, Bio-Integrated Microdevices Laboratory, Rumelifeneri Yolu, 34450 Sarıyer/u);
   assert.match(privacy, /https:\/\/www\.ku\.edu\.tr\/kisisel-verilerin-korunmasi\//u);
@@ -64,4 +65,11 @@ test("privacy page drops claims that are no longer true", () => {
   assert.doesNotMatch(privacy, /usage analytics/iu);
   assert.doesNotMatch(privacy, /distributed only to/u);
   assert.doesNotMatch(privacy, /train AI/iu);
+});
+
+test("1.6 privacy page covers the new screens and leaves nothing open", () => {
+  for (const part of ["Weekly slides, project files and the monthly check-in", "Requests for help and the answers", "SOPs.", "Records kept on your computer", "Selections that are too large", "Every Monday the laboratory sends"]) {
+    assert.ok(privacy.includes(part), part);
+  }
+  assert.doesNotMatch(privacy, /\[(?:release day|[^\]]*to confirm)\]/u);
 });
